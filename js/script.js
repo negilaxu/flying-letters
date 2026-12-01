@@ -7,14 +7,25 @@ function setup() {
   createCanvas(windowWidth, windowHeight);
   words = [];
   choices = [
-    'hello',
-    'world',
-    'is',
-    'starting',
-    'phrase',
-    'when',
-    'start',
-    'programming',
+    '"',
+    'If',
+    'you',
+    'really',
+    'want',
+    'to',
+    'be',
+    'strong…',
+    'Stop',
+    'caring',
+    'about',
+    'what',
+    'your',
+    'surrounding',
+    'thinks',
+    'of',
+    'you!',
+    '"',
+    'Saitama (One Punch Man)',
   ];
   choiceNum = 0;
   pos = createVector(100, 100);
