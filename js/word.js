@@ -1,16 +1,25 @@
 class Word {
   constructor(x, y, size) {
     let randomAngle = random(-0.25 * PI, 0.25 * PI);
+
     this.position = createVector(x, y);
-    this.speed = createVector(0, -5); // use +5 then it goes top to bottom
+    this.speed = createVector(0, -10);
     this.speed = this.speed.rotate(randomAngle);
+    this.acc = createVector(0, 0.5);
+    this.friction = 0.95;
+    this.elastic = 0.8;
     this.size = size;
   }
 
   move() {
+    this.speed = this.speed.add(this.acc);
+    this.speed = this.speed.mult(this.friction);
     this.position = this.position.add(this.speed);
-    this.size = constrain(this.size - 1, 0, 50); // if this line removed then the object on canvas never disappear
-    this.speed = this.speed.rotate(PI * 0.01);
+
+    if (this.position.y > windowHeight - 25) {
+      this.speed.y = this.speed.y * -1 * this.elastic;
+    }
+    this.position.y = constrain(this.position.y, -1000, windowHeight - 25);
   }
 
   draw() {
