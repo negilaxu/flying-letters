@@ -1,3 +1,7 @@
+let easing = function (t) {
+  return t * t * t;
+};
+
 class Word {
   constructor(x, y, text) {
     let randomAngle = random(-0.25 * PI, 0.25 * PI);
@@ -21,12 +25,12 @@ class Word {
       this.speed.y = this.speed.y * -1 * this.elastic;
     }
     this.position.y = constrain(this.position.y, -1000, windowHeight);
-    this.time = this.time + 1;
+    this.time = this.time + 0.005;
   }
 
   draw() {
     this.move();
-    let alpha = 255 - this.time;
+    let alpha = 255 - 255 * easing(this.time);
 
     fill(255, 255, 255, alpha);
     noStroke();
