@@ -36,6 +36,12 @@ function draw() {
   words.forEach(w => {
     w.draw();
   });
+  words = words.filter(w => !w.isFinished());
+}
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+  pos.x = min(pos.x, windowWidth - 100);
 }
 
 function mouseClicked() {
