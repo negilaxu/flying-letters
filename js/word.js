@@ -30,7 +30,7 @@ class Word {
 
   draw() {
     this.move();
-    let alpha = 255 - 255 * easing(this.time);
+    let alpha = constrain(255 - 255 * easing(this.time), 0, 255);
 
     fill(255, 255, 255, alpha);
     noStroke();
@@ -38,5 +38,9 @@ class Word {
     textFont('Inconsolata');
     textAlign(CENTER, BASELINE);
     text(this.text, this.position.x, this.position.y);
+  }
+
+  isFinished() {
+    return this.time >= 1;
   }
 }
