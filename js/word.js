@@ -1,5 +1,5 @@
 class Word {
-  constructor(x, y, size) {
+  constructor(x, y, text) {
     let randomAngle = random(-0.25 * PI, 0.25 * PI);
 
     this.position = createVector(x, y);
@@ -8,7 +8,8 @@ class Word {
     this.acc = createVector(0, 0.5);
     this.friction = 0.95;
     this.elastic = 0.8;
-    this.size = size;
+    this.time = 0;
+    this.text = text;
   }
 
   move() {
@@ -16,14 +17,22 @@ class Word {
     this.speed = this.speed.mult(this.friction);
     this.position = this.position.add(this.speed);
 
-    if (this.position.y > windowHeight - 25) {
+    if (this.position.y > windowHeight) {
       this.speed.y = this.speed.y * -1 * this.elastic;
     }
-    this.position.y = constrain(this.position.y, -1000, windowHeight - 25);
+    this.position.y = constrain(this.position.y, -1000, windowHeight);
+    this.time = this.time + 1;
   }
 
   draw() {
     this.move();
-    circle(this.position.x, this.position.y, this.size);
+    let alpha = 255 - this.time;
+
+    fill(255, 255, 255, alpha);
+    noStroke();
+    textSize(128);
+    textFont('Inconsolata');
+    textAlign(CENTER, BASELINE);
+    text(this.text, this.position.x, this.position.y);
   }
 }
