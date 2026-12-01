@@ -10,7 +10,7 @@ class Word {
   move() {
     this.position = this.position.add(this.speed);
     this.size = constrain(this.size - 1, 0, 50); // if this line removed then the object on canvas never disappear
-    this.speed = this.speed.rotate(PI * 0.01);
+    this.speed = this.speed.rotate(PI * 0.01); // if this line also removed then the created object goes up
   }
 
   draw() {
